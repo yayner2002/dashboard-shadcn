@@ -1,7 +1,11 @@
 "use client";
-
+import {
+  ChartConfig,
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+} from "@/components/ui/chart";
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
-import { ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "./ui/chart";
 
 const chartData = [
   { month: "January", desktop: 186, mobile: 80 },
@@ -21,10 +25,9 @@ const chartConfig = {
     color: "var(--chart-2)",
   },
 } satisfies ChartConfig;
-
-const AppLineChart = () => {
+const UserLineChart = () => {
   return (
-    <ChartContainer config={chartConfig} className="mt-6">
+    <ChartContainer config={chartConfig}>
       <LineChart
         accessibilityLayer
         data={chartData}
@@ -66,4 +69,4 @@ const AppLineChart = () => {
   );
 };
 
-export default AppLineChart;
+export default UserLineChart;

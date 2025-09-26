@@ -1,7 +1,10 @@
 "use client";
 
+import { cn } from "@/lib/utils";
+import { ColumnDef } from "@tanstack/react-table";
+import { MoreHorizontal } from "lucide-react";
+import { ArrowUpDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,43 +13,18 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { cn } from "@/lib/utils";
-import { ColumnDef } from "@tanstack/react-table";
-import { ArrowUpDown, MoreHorizontal } from "lucide-react";
 
 export type Payment = {
   id: string;
   amount: number;
   username: string;
   email: string;
-  status: "pending" | "processing" | "success" | "failed";
+  status: "pending" | "success" | "failed" | "processing";
 };
 
 export const columns: ColumnDef<Payment>[] = [
   {
-    id: "select",
-    header: ({ table }) => (
-      <Checkbox
-        onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-        checked={
-          table.getIsAllPageRowsSelected() ||
-          (table.getIsSomePageRowsSelected() && "indeterminate")
-        }
-      />
-    ),
-    cell: ({ row }) => (
-      <Checkbox
-        onCheckedChange={(value) => row.toggleSelected(!!value)}
-        checked={row.getIsSelected()}
-      />
-    ),
-  },
-  {
     accessorKey: "username",
-    header: "User",
-  },
-  {
-    accessorKey: "email",
     header: ({ column }) => {
       return (
         <Button
@@ -60,16 +38,19 @@ export const columns: ColumnDef<Payment>[] = [
     },
   },
   {
+    accessorKey: "email",
+    header: "Email",
+  },
+  {
     accessorKey: "status",
     header: "Status",
     cell: ({ row }) => {
       const status = row.getValue("status");
-
       return (
         <div
           className={cn(
             `p-1 rounded-md w-max text-xs`,
-            status === "pending" && "bg-yellow-500/40",
+            status === "pending" && "bg-amber-500/40",
             status === "success" && "bg-green-500/40",
             status === "failed" && "bg-red-500/40"
           )}
@@ -81,6 +62,7 @@ export const columns: ColumnDef<Payment>[] = [
   },
   {
     accessorKey: "amount",
+
     header: () => <div className="text-right">Amount</div>,
     cell: ({ row }) => {
       const amount = parseFloat(row.getValue("amount"));

@@ -1,7 +1,7 @@
-const UsersPage = () => {
-  return (
-    <div className=''>UsersPage</div>
-  )
-}
+import React from "react";
 
-export default UsersPage
+const UsersPage = () => {
+  return <div>Users Page</div>;
+};
+
+export default UsersPage;

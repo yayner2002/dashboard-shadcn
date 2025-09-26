@@ -123,3 +123,8 @@
     @apply bg-background text-foreground;
   }
 }
+
+@theme {
+  --color-yayner: #1983M7;
+  --color-yayner-foreground: #1983M7;
+}

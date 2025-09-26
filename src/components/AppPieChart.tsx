@@ -1,14 +1,22 @@
 "use client";
-
+import * as React from "react";
 import { Label, Pie, PieChart } from "recharts";
 import {
   ChartConfig,
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
-} from "./ui/chart";
+} from "@/components/ui/chart";
+import { CardContent, CardFooter } from "./ui/card";
 import { TrendingUp } from "lucide-react";
-
+export const description = "A donut chart with text";
+const chartData = [
+  { browser: "chrome", visitors: 275, fill: "var(--color-chrome)" },
+  { browser: "safari", visitors: 200, fill: "var(--color-safari)" },
+  { browser: "firefox", visitors: 287, fill: "var(--color-firefox)" },
+  { browser: "edge", visitors: 173, fill: "var(--color-edge)" },
+  { browser: "other", visitors: 190, fill: "var(--color-other)" },
+];
 const chartConfig = {
   visitors: {
     label: "Visitors",
@@ -34,23 +42,12 @@ const chartConfig = {
     color: "var(--chart-5)",
   },
 } satisfies ChartConfig;
-
-const chartData = [
-  { browser: "chrome", visitors: 275, fill: "var(--color-chrome)" },
-  { browser: "safari", visitors: 200, fill: "var(--color-safari)" },
-  { browser: "firefox", visitors: 287, fill: "var(--color-firefox)" },
-  { browser: "edge", visitors: 173, fill: "var(--color-edge)" },
-  { browser: "other", visitors: 190, fill: "var(--color-other)" },
-];
-
-const AppPieChart = () => {
-
-  // If you don't use React compiler use useMemo hook to improve performance
-  const totalVisitors = chartData.reduce((acc, curr) => acc + curr.visitors, 0);
-  
+function AppPieChart() {
+  const totalVisitors = chartData.reduce((prevTotal, current) => prevTotal + current.visitors, 0);
   return (
-    <div className="">
-      <h1 className="text-lg font-medium mb-6">Browser Usage</h1>
+    <div>
+      <h1 className="mb-6 text-lg font-medium">Website Visitors by Browser</h1>
+<CardContent>
       <ChartContainer
         config={chartConfig}
         className="mx-auto aspect-square max-h-[250px]"
@@ -99,16 +96,16 @@ const AppPieChart = () => {
           </Pie>
         </PieChart>
       </ChartContainer>
-      <div className="mt-4 flex flex-col gap-2 items-center">
-        <div className="flex items-center gap-2 font-medium leading-none">
-          Trending up by 5.2% this month <TrendingUp className="h-4 w-4 text-green-500" />
+       </CardContent>
+       <CardFooter className="flex-col gap-2 text-sm">
+        <div className="flex items-center gap-2 leading-none font-medium">
+          Trending up by 5.2% this month <TrendingUp className="h-4 w-4 text-green-600" />
         </div>
-        <div className="leading-none text-muted-foreground">
+        <div className="text-muted-foreground leading-none">
           Showing total visitors for the last 6 months
         </div>
-      </div>
+      </CardFooter>
     </div>
   );
-};
-
+}
 export default AppPieChart;

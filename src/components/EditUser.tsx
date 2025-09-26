@@ -1,14 +1,18 @@
 "use client";
-
 import {
+  SheetClose,
   SheetContent,
   SheetDescription,
+  SheetFooter,
   SheetHeader,
   SheetTitle,
-} from "@/components/ui/sheet";
-import { useForm } from "react-hook-form";
+} from "./ui/sheet";
+import { Label } from "./ui/label";
+import { Input } from "./ui/input";
+import { Button } from "./ui/button";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
 import {
   Form,
   FormControl,
@@ -18,24 +22,30 @@ import {
   FormLabel,
   FormMessage,
 } from "./ui/form";
-import { Input } from "./ui/input";
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Button } from "./ui/button";
 
 const formSchema = z.object({
   username: z
     .string()
-    .min(2, { message: "Username must be at least 2 characters!" })
-    .max(50),
-  email: z.string().email({ message: "Invalid email address!" }),
+    .min(2, {
+      message: "Username must be at least 2 characters.",
+    })
+    .max(50, {
+      message: "Username must be at most 50 characters.",
+    }),
+  email: z.string().email({
+    message: "Invalid email address.",
+  }),
   phone: z.string().min(10).max(15),
-  location: z.string().min(2),
+  location: z.string().min(5),
   role: z.enum(["admin", "user"]),
 });
 
@@ -43,11 +53,11 @@ const EditUser = () => {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      username: "john.doe",
-      email: "john.doe@gmail.com",
-      phone: "+1 234 5678",
-      location: "New York, NY",
-      role: "admin",
+      username: "John Doe",
+      email: "john.doe@example.com",
+      phone: "1234567890",
+      location: "New York, USA",
+      role: "user",
     },
   });
   return (
@@ -83,7 +93,7 @@ const EditUser = () => {
                       <Input {...field} />
                     </FormControl>
                     <FormDescription>
-                      Only admin can see your email.
+                      Only Admin can see your email.
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
@@ -99,7 +109,7 @@ const EditUser = () => {
                       <Input {...field} />
                     </FormControl>
                     <FormDescription>
-                      Only admin can see your phone number.
+                      Only Admin can see your phone number.
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
@@ -115,7 +125,7 @@ const EditUser = () => {
                       <Input {...field} />
                     </FormControl>
                     <FormDescription>
-                      This is the public location.
+                      This is your public location.
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
@@ -130,16 +140,19 @@ const EditUser = () => {
                     <FormControl>
                       <Select>
                         <SelectTrigger>
-                          <SelectValue placeholder="Role" />
+                          <SelectValue placeholder="Select a role" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="admin">Admin</SelectItem>
-                          <SelectItem value="user">User</SelectItem>
+                          <SelectGroup>
+                            <SelectLabel>Roles</SelectLabel>
+                            <SelectItem value="admin">Admin</SelectItem>
+                            <SelectItem value="user">User</SelectItem>
+                          </SelectGroup>
                         </SelectContent>
                       </Select>
                     </FormControl>
                     <FormDescription>
-                      Only verified users can be admin.
+                      Only Verified Users can be admin.
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
@@ -150,6 +163,12 @@ const EditUser = () => {
           </Form>
         </SheetDescription>
       </SheetHeader>
+      <SheetFooter>
+        <Button type="submit">Save changes</Button>
+        <SheetClose asChild>
+          <Button variant="outline">Close</Button>
+        </SheetClose>
+      </SheetFooter>
     </SheetContent>
   );
 };

@@ -1,7 +1,7 @@
 "use client";
-
-import { LogOut, Moon, Settings, Sun, User } from "lucide-react";
 import Link from "next/link";
+import React from "react";
+import { LogOut, Moon, Settings, Sun, User } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import {
   DropdownMenu,
@@ -10,30 +10,32 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "./ui/dropdown-menu";
-import { Button } from "./ui/button";
+} from "@/components/ui/dropdown-menu";
 import { useTheme } from "next-themes";
+import { Button } from "./ui/button";
 import { SidebarTrigger, useSidebar } from "./ui/sidebar";
 
-const Navbar = () => {
+const NavBar = () => {
   const { theme, setTheme } = useTheme();
-  const { toggleSidebar } = useSidebar();
+  // const { toggleSidebar } = useSidebar();
   return (
-    <nav className="p-4 flex items-center justify-between sticky top-0 bg-background z-10">
-      {/* LEFT */}
+    <nav className="flex items-center bg-background justify-between sticky top-0 z-10 p-4">
+      {/* left content */}
       <SidebarTrigger />
       {/* <Button variant="outline" onClick={toggleSidebar}>
-        Custom Button
+        CBTN
       </Button> */}
-      {/* RIGHT */}
+      {/* right content */}
       <div className="flex items-center gap-4">
-        <Link href="/">Dashboard</Link>
-        {/* THEME MENU */}
+        <Link href={"/"} className="text-lg font-bold">
+          Maya Shop
+        </Link>
+        {/* // theme toggle */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="icon">
-              <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-              <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+              <Sun className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
+              <Moon className="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
               <span className="sr-only">Toggle theme</span>
             </Button>
           </DropdownMenuTrigger>
@@ -49,27 +51,27 @@ const Navbar = () => {
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
-        {/* USER MENU */}
         <DropdownMenu>
           <DropdownMenuTrigger>
+            {" "}
             <Avatar>
-              <AvatarImage src="https://avatars.githubusercontent.com/u/1486366" />
-              <AvatarFallback>CN</AvatarFallback>
+              <AvatarImage src="https://github.com/shadcn.png" />
+              <AvatarFallback>User</AvatarFallback>
             </Avatar>
           </DropdownMenuTrigger>
           <DropdownMenuContent sideOffset={10}>
             <DropdownMenuLabel>My Account</DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem>
-              <User className="h-[1.2rem] w-[1.2rem] mr-2" />
+              <User className="mr-2" />
               Profile
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <Settings className="h-[1.2rem] w-[1.2rem] mr-2" />
-              Settings
+              <Settings className="mr-2" />
+              Setting
             </DropdownMenuItem>
             <DropdownMenuItem variant="destructive">
-              <LogOut className="h-[1.2rem] w-[1.2rem] mr-2" />
+              <LogOut className="mr-2" />
               Logout
             </DropdownMenuItem>
           </DropdownMenuContent>
@@ -79,4 +81,4 @@ const Navbar = () => {
   );
 };
 
-export default Navbar;
+export default NavBar;

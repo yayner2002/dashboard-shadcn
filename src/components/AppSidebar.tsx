@@ -1,15 +1,31 @@
-import {
-  Home,
-  Inbox,
-  Calendar,
-  Search,
-  Settings,
-  User2,
-  ChevronUp,
-  Plus,
-  Projector,
-  ChevronDown,
-} from "lucide-react";
+const items = [
+  {
+    title: "Home",
+    url: "/",
+    icon: Home,
+  },
+  {
+    title: "Inbox",
+    url: "/",
+    icon: Inbox,
+  },
+  {
+    title: "Calendar",
+    url: "/",
+    icon: Calendar,
+  },
+  {
+    title: "Search",
+    url: "/",
+    icon: Search,
+  },
+  {
+    title: "Settings",
+    url: "/",
+    icon: Settings,
+  },
+];
+
 import {
   Sidebar,
   SidebarContent,
@@ -27,11 +43,24 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   SidebarSeparator,
-} from "./ui/sidebar";
-import Link from "next/link";
-import Image from "next/image";
+} from "@/components/ui/sidebar";
+import { DropdownMenu, Separator } from "@radix-ui/react-dropdown-menu";
 import {
-  DropdownMenu,
+  Calendar,
+  ChevronDown,
+  ChevronUp,
+  Home,
+  Inbox,
+  Plus,
+  Projector,
+  Search,
+  Settings,
+  User2,
+} from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { title } from "process";
+import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
@@ -42,34 +71,6 @@ import {
   CollapsibleTrigger,
 } from "./ui/collapsible";
 
-const items = [
-  {
-    title: "Home",
-    url: "/",
-    icon: Home,
-  },
-  {
-    title: "Inbox",
-    url: "#",
-    icon: Inbox,
-  },
-  {
-    title: "Calendar",
-    url: "#",
-    icon: Calendar,
-  },
-  {
-    title: "Search",
-    url: "#",
-    icon: Search,
-  },
-  {
-    title: "Settings",
-    url: "#",
-    icon: Settings,
-  },
-];
-
 const AppSidebar = () => {
   return (
     <Sidebar collapsible="icon">
@@ -77,9 +78,9 @@ const AppSidebar = () => {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild>
-              <Link href="/">
-                <Image src="/logo.svg" alt="logo" width={20} height={20} />
-                <span>Lama Dev</span>
+              <Link href={"/"}>
+                <Image src="/logo.svg" alt="logo" width={24} height={24} />
+                <span>Maya Shop</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -100,7 +101,7 @@ const AppSidebar = () => {
                     </Link>
                   </SidebarMenuButton>
                   {item.title === "Inbox" && (
-                    <SidebarMenuBadge>24</SidebarMenuBadge>
+                    <SidebarMenuBadge>20</SidebarMenuBadge>
                   )}
                 </SidebarMenuItem>
               ))}
@@ -117,23 +118,23 @@ const AppSidebar = () => {
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
                   <Link href="/#">
-                    <Projector />
-                    See All Projects
+                    {" "}
+                    <Projector /> See All Projects
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
                   <Link href="/#">
-                    <Plus />
-                    Add Project
+                    {" "}
+                    <Plus /> Add Project
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
-        {/* COLLAPSABLE */}
+        {/* collapsable */}
         <Collapsible defaultOpen className="group/collapsible">
           <SidebarGroup>
             <SidebarGroupLabel asChild>
@@ -148,16 +149,16 @@ const AppSidebar = () => {
                   <SidebarMenuItem>
                     <SidebarMenuButton asChild>
                       <Link href="/#">
-                        <Projector />
-                        See All Projects
+                        {" "}
+                        <Projector /> See All Projects
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                   <SidebarMenuItem>
                     <SidebarMenuButton asChild>
                       <Link href="/#">
-                        <Plus />
-                        Add Project
+                        {" "}
+                        <Plus /> Add Project
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -166,7 +167,9 @@ const AppSidebar = () => {
             </CollapsibleContent>
           </SidebarGroup>
         </Collapsible>
-        {/* NESTED */}
+
+        {/* nested sub menu items */}
+
         <SidebarGroup>
           <SidebarGroupLabel>Nested Items</SidebarGroupLabel>
           <SidebarGroupContent>
@@ -174,24 +177,23 @@ const AppSidebar = () => {
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
                   <Link href="/#">
-                    <Projector />
-                    See All Projects
+                    {" "}
+                    <Projector /> See All Projects
                   </Link>
                 </SidebarMenuButton>
                 <SidebarMenuSub>
                   <SidebarMenuSubItem>
                     <SidebarMenuSubButton asChild>
-                      <Link href="/#">
-                        <Plus />
-                        Add Project
+                      <Link href="">
+                        <Plus /> Add Project
                       </Link>
                     </SidebarMenuSubButton>
                   </SidebarMenuSubItem>
+
                   <SidebarMenuSubItem>
                     <SidebarMenuSubButton asChild>
-                      <Link href="/#">
-                        <Plus />
-                        Add Category
+                      <Link href="">
+                        <Plus /> Add Category
                       </Link>
                     </SidebarMenuSubButton>
                   </SidebarMenuSubItem>
@@ -200,6 +202,7 @@ const AppSidebar = () => {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
+        {/* closing of nested sub menu */}
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenu>
@@ -207,13 +210,14 @@ const AppSidebar = () => {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <SidebarMenuButton>
-                  <User2 /> John Doe <ChevronUp className="ml-auto" />
+                  <User2 />
+                  <span>John Doe</span> <ChevronUp className="ml-auto" />
                 </SidebarMenuButton>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuItem>Account</DropdownMenuItem>
-                <DropdownMenuItem>Setting</DropdownMenuItem>
-                <DropdownMenuItem>Sign out</DropdownMenuItem>
+                <DropdownMenuItem>Settings</DropdownMenuItem>
+                <DropdownMenuItem>Sign Out</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </SidebarMenuItem>

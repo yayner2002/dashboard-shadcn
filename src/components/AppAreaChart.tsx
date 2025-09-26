@@ -1,30 +1,13 @@
 "use client";
+import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import {
+  ChartConfig,
   ChartContainer,
   ChartLegend,
   ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
-  type ChartConfig,
 } from "@/components/ui/chart";
-import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  XAxis,
-  YAxis,
-} from "recharts";
-
-const chartConfig = {
-  desktop: {
-    label: "Desktop",
-    color: "var(--chart-2)",
-  },
-  mobile: {
-    label: "Mobile",
-    color: "var(--chart-1)",
-  },
-} satisfies ChartConfig;
 
 const chartData = [
   { month: "January", desktop: 186, mobile: 80 },
@@ -34,14 +17,23 @@ const chartData = [
   { month: "May", desktop: 209, mobile: 130 },
   { month: "June", desktop: 214, mobile: 140 },
 ];
-
+const chartConfig = {
+  desktop: {
+    label: "Desktop",
+    color: "var(--chart-1)",
+  },
+  mobile: {
+    label: "Mobile",
+    color: "var(--chart-2)",
+  },
+} satisfies ChartConfig;
 const AppAreaChart = () => {
   return (
-    <div className="">
-      <h1 className="text-lg font-medium mb-6">Total Visitors</h1>
+    <div>
+      <h1 className="mb-6 text-lg font-medium">Total Students</h1>
       <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
         <AreaChart accessibilityLayer data={chartData}>
-          <CartesianGrid vertical={false} />
+          <CartesianGrid vertical={true} />
           <XAxis
             dataKey="month"
             tickLine={false}

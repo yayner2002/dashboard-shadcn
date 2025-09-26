@@ -1,6 +1,19 @@
+import React from "react";
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "./ui/card";
 import Image from "next/image";
-import { Card, CardContent, CardFooter, CardTitle } from "./ui/card";
 import { Badge } from "./ui/badge";
+
+interface CardListProps {
+  title: string;
+}
 
 const popularContent = [
   {
@@ -87,29 +100,33 @@ const latestTransactions = [
     count: 1400,
   },
 ];
-
-const CardList = ({ title }: { title: string }) => {
+const CardList = ({ title }: CardListProps) => {
   const list =
     title === "Popular Content" ? popularContent : latestTransactions;
   return (
     <div className="">
-      <h1 className="text-lg font-medium mb-6">{title}</h1>
-      <div className="flex flex-col gap-2">
+      <h1 className="font-medium mb-6 text-lg">{title}</h1>
+      <div className="flex flex-col gap-4">
         {list.map((item) => (
-          <Card key={item.id} className="flex-row items-center justify-between gap-4 p-4">
-            <div className="w-12 h-12 rounded-sm relative overflow-hidden">
+          <Card key={item.id} className="flex flex-row justify-between items-center p-4">
+            <div className="w-12 h-12 relative rounded-sm overflow-hidden">
               <Image
                 src={item.image}
                 alt={item.title}
+                sizes="100vw"
+                width={0}
+                height={0}
                 fill
                 className="object-cover"
               />
             </div>
-            <CardContent className="flex-1 p-0">
+            <CardContent className="p-0 flex-1" >
               <CardTitle className="text-sm font-medium">{item.title}</CardTitle>
-              <Badge variant="secondary">{item.badge}</Badge>
+              <Badge variant={"secondary"}>{item.badge}</Badge>
             </CardContent>
-            <CardFooter className="p-0">{item.count / 1000}K</CardFooter>
+            <CardFooter className="p-0">
+              <p>{item.count / 1000}k</p>
+            </CardFooter>
           </Card>
         ))}
       </div>
